@@ -16,6 +16,7 @@ export default function InvestTab({ addToast }: InvestTabProps) {
       borderColor: "border-amber-300",
       buttonGradient: "from-amber-400 to-yellow-400",
       textColor: "text-amber-900",
+      invested: 11800,
     },
     {
       name: "Bitcoin",
@@ -26,39 +27,53 @@ export default function InvestTab({ addToast }: InvestTabProps) {
       borderColor: "border-orange-300",
       buttonGradient: "from-orange-400 to-red-400",
       textColor: "text-orange-900",
+      invested: 5900,
     },
   ]
 
+  const recentInvestments = [
+    { type: "Gold", amount: 500, date: "Nov 11", profit: "+₹6" },
+    { type: "Bitcoin", amount: 1000, date: "Nov 9", profit: "+₹28" },
+    { type: "Gold", amount: 300, date: "Nov 7", profit: "+₹4" },
+  ]
+
   return (
-    <div className="h-full overflow-y-auto flex flex-col bg-gradient-to-b from-stone-50 via-amber-50 to-stone-50">
-      <div className="px-5 pt-4 pb-3 flex-shrink-0">
-        <div className="bg-gradient-to-r from-emerald-400 to-teal-500 rounded-2xl p-4 shadow-md">
-          <p className="text-white/95 text-xs mb-0.5 font-medium">Portfolio Value</p>
-          <p className="text-white text-2xl font-black">₹18,700</p>
-          <p className="text-white/80 text-xs mt-1 font-semibold flex items-center gap-1">
-            <TrendingUp size={12} /> +3.8% this month
-          </p>
-        </div>
+    <div className="h-full flex flex-col bg-gradient-to-b from-stone-50 via-amber-50 to-stone-50">
+      {/* Header */}
+      <div className="px-5 pt-4 pb-2 shrink-0 border-b border-amber-200">
+        <h1 className="text-2xl font-black text-stone-900">Investments</h1>
+        <p className="text-xs text-stone-600 font-semibold mt-0.5">Build wealth passively</p>
       </div>
 
-      {/* Smart Score */}
-      <div className="px-5 mb-3 flex-shrink-0">
-        <div className="bg-gradient-to-br from-amber-200 to-orange-300 rounded-2xl p-4 shadow-md border border-amber-400">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-xs text-amber-900 font-bold mb-0.5">Smart Score</p>
-              <p className="text-2xl font-black text-amber-950">89/100</p>
-            </div>
-            <div className="text-right">
-              <p className="text-xs font-bold text-amber-900">Better than</p>
-              <p className="font-black text-lg text-amber-950">82%</p>
+      {/* Investments - All scrolls */}
+      <div className="flex-1 overflow-y-auto px-5 space-y-3 py-4 min-h-0">
+        {/* Portfolio Value */}
+        <div className="pt-2 pb-2">
+          <div className="bg-gradient-to-r from-emerald-400 to-teal-500 rounded-2xl p-4 shadow-md">
+            <p className="text-white/95 text-xs mb-0.5 font-medium">Portfolio Value</p>
+            <p className="text-white text-2xl font-black">₹18,700</p>
+            <p className="text-white/80 text-xs mt-1 font-semibold flex items-center gap-1">
+              <TrendingUp size={12} /> +3.8% this month
+            </p>
+          </div>
+        </div>
+
+        {/* Smart Score */}
+        <div className="pb-2">
+          <div className="bg-gradient-to-br from-amber-200 to-orange-300 rounded-2xl p-4 shadow-md border border-amber-400">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-xs text-amber-900 font-bold mb-0.5">Smart Score</p>
+                <p className="text-2xl font-black text-amber-950">89/100</p>
+              </div>
+              <div className="text-right">
+                <p className="text-xs font-bold text-amber-900">Better than</p>
+                <p className="font-black text-lg text-amber-950">82%</p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Investments */}
-      <div className="flex-1 overflow-y-auto px-5 space-y-3 py-2">
         {investments.map((inv, idx) => (
           <div key={idx}>
             <h3 className="text-xs font-black text-stone-900 mb-2 flex items-center gap-2 uppercase tracking-wide">
@@ -92,21 +107,21 @@ export default function InvestTab({ addToast }: InvestTabProps) {
             </button>
           </div>
         ))}
-      </div>
 
-      {/* AI Suggestion */}
-      <div className="px-5 py-3 flex-shrink-0">
-        <div className="bg-gradient-to-br from-purple-200 to-pink-300 rounded-2xl p-3 shadow-md border border-purple-400">
-          <p className="text-xs text-purple-900 font-bold mb-1 flex items-center gap-1">
-            <Zap size={14} /> Rio's Tip
-          </p>
-          <p className="text-xs text-purple-900 font-medium">Gold up 2.3% this week. Convert ₹500?</p>
-          <button
-            onClick={() => addToast("Applied Rio suggestion!", "success")}
-            className="mt-2 text-xs font-bold text-purple-900 hover:text-purple-800 underline"
-          >
-            Approve →
-          </button>
+        {/* AI Suggestion */}
+        <div className="pb-2">
+          <div className="bg-gradient-to-br from-purple-200 to-pink-300 rounded-2xl p-3 shadow-md border border-purple-400">
+            <p className="text-xs text-purple-900 font-bold mb-1 flex items-center gap-1">
+              <Zap size={14} /> Rio's Tip
+            </p>
+            <p className="text-xs text-purple-900 font-medium">Gold up 2.3% this week. Convert ₹500?</p>
+            <button
+              onClick={() => addToast("Applied Rio suggestion!", "success")}
+              className="mt-2 text-xs font-bold text-purple-900 hover:text-purple-800 underline"
+            >
+              Approve →
+            </button>
+          </div>
         </div>
       </div>
     </div>

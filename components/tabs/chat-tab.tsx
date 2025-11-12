@@ -15,15 +15,28 @@ interface ChatTabProps {
 
 export default function ChatTab({ addToast }: ChatTabProps) {
   const [messages, setMessages] = useState<Message[]>([
-    { id: 1, sender: "rio", text: "Hey! I'm Rio, your money bestie" },
-    { id: 2, sender: "rio", text: "I noticed you saved ₹2,450 this week — that's amazing!" },
-    { id: 3, sender: "rio", text: "You skipped Swiggy 5 times. Character development" },
-    { id: 4, sender: "rio", text: "Can I move ₹890 into your 'Quit My Job' goal?" },
-    { id: 5, sender: "user", text: "Let's do it!" },
-    { id: 6, sender: "rio", text: "You're now one month closer to your dream. Keep this energy" },
+    { id: 1, sender: "rio", text: "Hey! I'm Rio, your AI money coach 🤖" },
+    { id: 2, sender: "rio", text: "I noticed you saved ₹2,450 this week — that's amazing! 🎉" },
+    { id: 3, sender: "rio", text: "You skipped Swiggy 5 times. Character development unlocked 💪" },
+    { id: 4, sender: "rio", text: "You're ₹250 away from your 14-day streak record! Want me to help you save more?" },
+    { id: 5, sender: "user", text: "Yes, let's do it!" },
+    { id: 6, sender: "rio", text: "Perfect! I'll bump your Goa Trip auto-save to ₹550/day. You'll reach your goal 5 days earlier! 🏝️" },
   ])
   const [inputValue, setInputValue] = useState("")
   const messagesEndRef = useRef<HTMLDivElement>(null)
+
+  const rioRandomMessages = [
+    "🍕 Spent ₹380 on pizza? That's 3 days of gold investment!",
+    "☕ 4 coffee runs this week = ₹200. Your Emergency Fund misses you 😢",
+    "🎯 You're ₹250 away from beating your streak record!",
+    "💰 Saved ₹500 today! Only 47 days to Goa Trip 🏝️",
+    "🔥 14-day streak! You're unstoppable! Keep it up 💪",
+    "💡 Skip one Swiggy order = ₹300 closer to your Dream Ring 💍",
+    "🏆 You unlocked 'Gold Saver' badge! ⭐",
+    "📈 Gold up 2.3% today! Good time to invest ₹500?",
+    "🎉 You're in top 18% of savers! Crushing it!",
+    "⚡ Auto-saved ₹500 to Goa Trip. Beach mode: activated 🌊",
+  ]
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
@@ -33,6 +46,28 @@ export default function ChatTab({ addToast }: ChatTabProps) {
     scrollToBottom()
   }, [messages])
 
+  // Add random Rio messages periodically
+  useEffect(() => {
+    const addRandomRioMessage = () => {
+      const randomMsg = rioRandomMessages[Math.floor(Math.random() * rioRandomMessages.length)]
+      setMessages((prev) => [
+        ...prev,
+        { id: prev.length + 1, sender: "rio", text: randomMsg },
+      ])
+    }
+
+    // Add a message every 20-30 seconds
+    const intervalId = setInterval(addRandomRioMessage, Math.random() * 10000 + 20000)
+
+    // Add first random message after 10 seconds
+    const timeoutId = setTimeout(addRandomRioMessage, 10000)
+
+    return () => {
+      clearInterval(intervalId)
+      clearTimeout(timeoutId)
+    }
+  }, [])
+
   const handleSendMessage = () => {
     if (inputValue.trim()) {
       setMessages([...messages, { id: messages.length + 1, sender: "user", text: inputValue }])
@@ -40,22 +75,31 @@ export default function ChatTab({ addToast }: ChatTabProps) {
       addToast("Message sent!", "success")
 
       setTimeout(() => {
-        const responses = [
-          "That's the energy!",
-          "You're crushing it today",
-          "Respect the hustle",
-          "Character development unlocked",
-          "Your future self is proud",
-          "This is the way",
-          "Wealth building in progress",
-          "You've got this mindset locked",
+        const contextualResponses = [
+          // Motivational
+          "That's the energy! Your future self will thank you 🙌",
+          "You're crushing it! Keep this momentum going 🔥",
+          "Respect the hustle! You're building real wealth 💰",
+          // Spend awareness
+          "I noticed your Zomato spend is up 23% this week. Want to save that ₹480 instead? 🍕→💰",
+          "Your Uber rides cost ₹1,200 this week. That's 3 days closer to Goa if saved! 🚗",
+          // Goal-based
+          "You're 45% to your Goa Trip goal! Just ₹500 more this week gets you there faster 🏝️",
+          "At this pace, you'll hit your Dream Ring goal in 180 days. Want to speed it up? 💍",
+          // Playful roasts
+          "Swiggy again? That's ₹380 your beach sunset could've used 🌅😅",
+          "Coffee run #4 this week = ₹200. Your Emergency Fund is crying 😭☕",
+          // Achievements
+          "14-day streak! You're on fire 🔥 Only 16 days to Silver Badge!",
+          "You just unlocked 'Gold Saver' badge! ⭐ Keep it up!",
         ]
+        const randomResponse = contextualResponses[Math.floor(Math.random() * contextualResponses.length)]
         setMessages((prev) => [
           ...prev,
           {
             id: prev.length + 1,
             sender: "rio",
-            text: responses[Math.floor(Math.random() * responses.length)],
+            text: randomResponse,
           },
         ])
       }, 600)
@@ -72,8 +116,14 @@ export default function ChatTab({ addToast }: ChatTabProps) {
 
   return (
     <div className="flex flex-col h-full bg-gradient-to-b from-stone-50 to-amber-50">
-      {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-4 space-y-3 py-4 pb-2">
+      {/* Header */}
+      <div className="px-4 pt-3 pb-2 shrink-0 border-b border-amber-200">
+        <h1 className="text-2xl font-black text-stone-900">Chat with Rio</h1>
+        <p className="text-xs text-stone-600 font-semibold mt-0.5">Your AI money bestie</p>
+      </div>
+
+      {/* Messages - This scrolls */}
+      <div className="flex-1 overflow-y-auto px-4 space-y-3 py-4 pb-2 min-h-0">
         {messages.map((msg, idx) => (
           <div
             key={msg.id}
@@ -97,10 +147,34 @@ export default function ChatTab({ addToast }: ChatTabProps) {
       </div>
 
       {/* Quick Reply Buttons */}
-      <div className="px-4 pb-3 flex gap-2 overflow-x-auto">
-        {["Goals", "Spend", "Invest"].map((label, idx) => (
+      <div className="px-4 pb-3 flex gap-2 overflow-x-auto scroll-hide">
+        {["Goals", "Spending", "Invest", "Save More"].map((label, idx) => (
           <button
             key={idx}
+            onClick={() => {
+              const quickResponses: Record<string, string> = {
+                Goals: "Show me my Goa Trip progress",
+                Spending: "How much did I spend this week?",
+                Invest: "Should I invest more in gold?",
+                "Save More": "Help me save ₹1000 this week",
+              }
+              setMessages((prev) => [
+                ...prev,
+                { id: prev.length + 1, sender: "user", text: quickResponses[label] },
+              ])
+              setTimeout(() => {
+                const quickAIResponses: Record<string, string> = {
+                  Goals: "You're 45% to Goa! ₹55K saved. Just ₹200 more/day gets you there in 47 days! 🏝️",
+                  Spending: "You spent ₹8,540 this week. Food took 42% (₹3,500). Let's cut that down? 🍕",
+                  Invest: "Gold's up 1.8% today! Investing ₹500 now = ₹509 value. Want to do it? 💛",
+                  "Save More": "Challenge accepted! Skip 2 coffee runs + 1 Swiggy = ₹1,000 saved. I'll track it! ☕🚫",
+                }
+                setMessages((prev) => [
+                  ...prev,
+                  { id: prev.length + 1, sender: "rio", text: quickAIResponses[label] },
+                ])
+              }, 800)
+            }}
             className="px-4 py-2 bg-white rounded-full text-sm text-stone-900 whitespace-nowrap shadow-md hover:shadow-lg hover:bg-stone-50 transition-all active:scale-95 font-bold border-2 border-amber-100"
           >
             {label}
@@ -108,8 +182,8 @@ export default function ChatTab({ addToast }: ChatTabProps) {
         ))}
       </div>
 
-      {/* Input */}
-      <div className="p-4 bg-white border-t-2 border-amber-100">
+      {/* Input - Stays at bottom */}
+      <div className="p-4 bg-white border-t-2 border-amber-100 shrink-0">
         <div className="flex gap-2">
           <input
             type="text"
@@ -141,6 +215,13 @@ export default function ChatTab({ addToast }: ChatTabProps) {
         }
         div.animate-fadeIn {
           animation: fadeIn 0.3s ease-out;
+        }
+        .scroll-hide::-webkit-scrollbar {
+          display: none;
+        }
+        .scroll-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
         }
       `}</style>
     </div>

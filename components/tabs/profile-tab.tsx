@@ -1,0 +1,193 @@
+"use client"
+
+import { Trophy, Award, Flame, Target, TrendingUp, Calendar } from "lucide-react"
+
+interface ProfileTabProps {
+    addToast: (message: string, type: "success" | "info" | "warning") => void
+}
+
+interface LeaderboardEntry {
+    name: string
+    saved: number
+    rank: number
+    isYou?: boolean
+}
+
+interface Badge {
+    name: string
+    icon: string
+    unlocked: boolean
+    description: string
+}
+
+export default function ProfileTab({ addToast }: ProfileTabProps) {
+    const leaderboard: LeaderboardEntry[] = [
+        { name: "Aryan", saved: 48500, rank: 1 },
+        { name: "You", saved: 45000, rank: 2, isYou: true },
+        { name: "Priya", saved: 42300, rank: 3 },
+        { name: "Rahul", saved: 38900, rank: 4 },
+    ]
+
+    const badges: Badge[] = [
+        { name: "No Spend Day", icon: "🪙", unlocked: true, description: "Completed 1 no-spend day" },
+        { name: "7-Day Streak", icon: "🥈", unlocked: true, description: "Saved for 7 days straight" },
+        { name: "30-Day Challenge", icon: "🏆", unlocked: false, description: "Save for 30 consecutive days" },
+        { name: "Gold Saver", icon: "⭐", unlocked: false, description: "Reach ₹50,000 in savings" },
+    ]
+
+    const stats = [
+        { label: "Total Saved", value: "₹45,000", icon: Target, color: "from-green-400 to-emerald-500" },
+        { label: "Current Streak", value: "14 days", icon: Flame, color: "from-orange-400 to-red-500" },
+        { label: "Smart Score", value: "89/100", icon: TrendingUp, color: "from-purple-400 to-pink-500" },
+        { label: "Member Since", value: "Aug 2024", icon: Calendar, color: "from-blue-400 to-cyan-500" },
+    ]
+
+    return (
+        <div className="h-full flex flex-col bg-gradient-to-b from-stone-50 via-violet-50 to-stone-50">
+            {/* Header */}
+            <div className="px-5 pt-4 pb-2 shrink-0 border-b border-violet-200">
+                <h1 className="text-2xl font-black text-stone-900">Profile</h1>
+                <p className="text-xs text-stone-600 font-semibold mt-0.5">Your savings journey</p>
+            </div>
+
+            {/* Profile Content - Scrollable */}
+            <div className="flex-1 overflow-y-auto px-5 space-y-3 py-4 min-h-0">
+                {/* User Info */}
+                <div className="bg-gradient-to-br from-violet-200 to-purple-300 rounded-2xl p-4 shadow-md border border-violet-400">
+                    <div className="flex items-center gap-4 mb-3">
+                        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-2xl font-black text-white">
+                            R
+                        </div>
+                        <div>
+                            <h2 className="text-lg font-black text-violet-900">Rahul Kumar</h2>
+                            <p className="text-xs text-violet-700 font-medium">@rahulk</p>
+                        </div>
+                    </div>
+                    <div className="flex gap-2">
+                        <button
+                            onClick={() => addToast("Profile settings opened!", "info")}
+                            className="flex-1 py-2 bg-white text-violet-900 rounded-xl font-bold text-xs hover:shadow-md active:scale-95 transition"
+                        >
+                            Edit Profile
+                        </button>
+                        <button
+                            onClick={() => addToast("Settings opened!", "info")}
+                            className="flex-1 py-2 bg-violet-900 text-white rounded-xl font-bold text-xs hover:shadow-md active:scale-95 transition"
+                        >
+                            Settings
+                        </button>
+                    </div>
+                </div>
+
+                {/* Stats Grid */}
+                <div className="grid grid-cols-2 gap-2">
+                    {stats.map((stat, idx) => {
+                        const Icon = stat.icon
+                        return (
+                            <div
+                                key={idx}
+                                className={`bg-gradient-to-br ${stat.color} rounded-xl p-3 shadow-md border border-white/30`}
+                            >
+                                <div className="flex items-center gap-2 mb-1">
+                                    <Icon size={14} className="text-white" />
+                                    <p className="text-xs text-white font-bold">{stat.label}</p>
+                                </div>
+                                <p className="text-lg font-black text-white">{stat.value}</p>
+                            </div>
+                        )
+                    })}
+                </div>
+
+                {/* Badges */}
+                <div className="bg-white rounded-2xl p-4 shadow-md border border-stone-200">
+                    <div className="flex items-center gap-2 mb-3">
+                        <Award size={18} className="text-amber-600" />
+                        <p className="text-sm font-black text-stone-900">Achievements</p>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                        {badges.map((badge, idx) => (
+                            <div
+                                key={idx}
+                                className={`p-3 rounded-xl border-2 ${badge.unlocked
+                                        ? "bg-gradient-to-br from-amber-100 to-yellow-100 border-amber-300"
+                                        : "bg-stone-100 border-stone-300 opacity-50"
+                                    }`}
+                            >
+                                <div className="text-2xl mb-1">{badge.icon}</div>
+                                <p className="text-xs font-bold text-stone-900">{badge.name}</p>
+                                <p className="text-xs text-stone-600 mt-0.5">{badge.description}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Leaderboard */}
+                <div className="bg-gradient-to-br from-violet-200 to-purple-300 rounded-2xl p-4 shadow-md border border-violet-400">
+                    <div className="flex items-center gap-2 mb-3">
+                        <Trophy size={18} className="text-violet-900" />
+                        <p className="text-sm font-black text-violet-900">Savings Leaderboard</p>
+                    </div>
+                    <div className="space-y-2">
+                        {leaderboard.map((entry) => (
+                            <div
+                                key={entry.rank}
+                                className={`flex items-center justify-between p-2 rounded-xl ${entry.isYou
+                                        ? "bg-white border-2 border-violet-500 shadow-sm"
+                                        : "bg-white/50"
+                                    }`}
+                            >
+                                <div className="flex items-center gap-3">
+                                    <div
+                                        className={`w-8 h-8 rounded-full flex items-center justify-center font-black text-sm ${entry.rank === 1
+                                                ? "bg-gradient-to-br from-yellow-400 to-orange-500 text-white"
+                                                : entry.rank === 2
+                                                    ? "bg-gradient-to-br from-gray-300 to-gray-400 text-white"
+                                                    : "bg-stone-200 text-stone-700"
+                                            }`}
+                                    >
+                                        {entry.rank}
+                                    </div>
+                                    <div>
+                                        <p className={`text-sm font-bold ${entry.isYou ? "text-violet-900" : "text-stone-800"}`}>
+                                            {entry.name}
+                                            {entry.isYou && " 👈"}
+                                        </p>
+                                    </div>
+                                </div>
+                                <p className="text-sm font-black text-stone-900">₹{entry.saved.toLocaleString()}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <p className="text-xs text-violet-900 mt-3 text-center font-medium">
+                        You're ₹3,500 behind Aryan! 💪 Save more to take #1
+                    </p>
+                </div>
+
+                {/* Additional Stats */}
+                <div className="bg-gradient-to-br from-green-200 to-emerald-300 rounded-2xl p-4 shadow-md border border-emerald-400">
+                    <p className="text-xs text-emerald-900 font-bold mb-2">Monthly Progress</p>
+                    <div className="space-y-2">
+                        <div className="flex justify-between items-center">
+                            <span className="text-xs text-emerald-900 font-medium">Goals Achieved</span>
+                            <span className="text-sm font-black text-emerald-900">3/5</span>
+                        </div>
+                        <div className="w-full bg-emerald-100 rounded-full h-2">
+                            <div className="bg-gradient-to-r from-emerald-400 to-teal-500 h-2 rounded-full" style={{ width: "60%" }}></div>
+                        </div>
+                        <div className="flex justify-between items-center mt-2">
+                            <span className="text-xs text-emerald-900 font-medium">Spend Reduction</span>
+                            <span className="text-sm font-black text-emerald-900">-18%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button
+                    onClick={() => addToast("Invite sent!", "success")}
+                    className="w-full py-2 bg-gradient-to-r from-violet-500 to-purple-600 text-white rounded-xl font-bold text-xs hover:shadow-md active:scale-95 transition shadow-sm"
+                >
+                    Invite Friends & Earn ₹100
+                </button>
+            </div>
+        </div>
+    )
+}

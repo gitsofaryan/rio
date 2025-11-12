@@ -14,14 +14,31 @@ export default function SpendTab({ addToast }: SpendTabProps) {
     { label: "Shopping", value: 10, amount: "₹1,256", color: "from-green-400 to-emerald-500" },
   ]
 
+  const recentTransactions = [
+    { emoji: "🍕", name: "Domino's Pizza", amount: 380, date: "Today", category: "Food" },
+    { emoji: "☕", name: "Starbucks", amount: 250, date: "Today", category: "Food" },
+    { emoji: "🚕", name: "Uber", amount: 180, date: "Yesterday", category: "Travel" },
+    { emoji: "🎬", name: "Netflix", amount: 649, date: "Nov 10", category: "Subscriptions" },
+    { emoji: "🍔", name: "Swiggy", amount: 420, date: "Nov 9", category: "Food" },
+  ]
+
   return (
-    <div className="h-full overflow-y-auto flex flex-col bg-gradient-to-b from-stone-50 via-amber-50 to-stone-50">
-      <div className="px-5 pt-4 pb-3 flex-shrink-0">
-        <p className="text-2xl font-black text-red-600">₹12,560</p>
+    <div className="h-full flex flex-col bg-gradient-to-b from-stone-50 via-amber-50 to-stone-50">
+      {/* Header */}
+      <div className="px-5 pt-4 pb-2 shrink-0 border-b border-amber-200">
+        <h1 className="text-2xl font-black text-stone-900">Spending</h1>
+        <p className="text-xs text-stone-600 font-semibold mt-0.5">Smart insights on your money</p>
       </div>
 
-      {/* Breakdown */}
-      <div className="px-5 mb-3 flex-shrink-0">
+      {/* Insights - This scrolls */}
+      <div className="flex-1 overflow-y-auto px-5 space-y-3 py-4 min-h-0">
+        {/* Total Spending */}
+        <div className="pb-2">
+          <p className="text-xs text-stone-500 font-semibold uppercase tracking-wide mb-1">This Month</p>
+          <p className="text-2xl font-black text-red-600">₹12,560</p>
+        </div>
+
+        {/* Breakdown */}
         <div className="bg-white rounded-2xl p-4 shadow-md border border-stone-200">
           {categories.map((cat, idx) => (
             <div key={idx} className={`${idx > 0 ? "border-t border-stone-200 " : ""}pt-3 ${idx > 0 ? "mt-3" : ""}`}>
@@ -41,10 +58,28 @@ export default function SpendTab({ addToast }: SpendTabProps) {
             </div>
           ))}
         </div>
-      </div>
 
-      {/* Insights */}
-      <div className="flex-1 overflow-y-auto px-5 space-y-2 py-2">
+        {/* Recent Transactions */}
+        <div className="bg-white rounded-2xl p-4 shadow-md border border-stone-200">
+          <p className="text-sm font-black text-stone-900 mb-3">Recent Transactions</p>
+          <div className="space-y-2">
+            {recentTransactions.map((txn, idx) => (
+              <div key={idx} className="flex items-center justify-between py-2 border-b border-stone-100 last:border-0">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-stone-100 rounded-full flex items-center justify-center text-xl">
+                    {txn.emoji}
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-stone-900">{txn.name}</p>
+                    <p className="text-xs text-stone-500">{txn.date} • {txn.category}</p>
+                  </div>
+                </div>
+                <p className="text-sm font-black text-red-600">-₹{txn.amount}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div className="bg-gradient-to-br from-blue-200 to-blue-300 rounded-2xl p-3 shadow-md border border-blue-400">
           <div className="flex items-start gap-2">
             <AlertCircle size={16} className="text-blue-900 mt-0.5 flex-shrink-0" />

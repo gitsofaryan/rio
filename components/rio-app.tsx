@@ -1,19 +1,55 @@
 "use client"
 
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import SaveTab from "./tabs/save-tab"
 import ChatTab from "./tabs/chat-tab"
 import InvestTab from "./tabs/invest-tab"
 import SpendTab from "./tabs/spend-tab"
-import { Home, MessageCircle, TrendingUp, PieChart } from "lucide-react"
+import ProfileTab from "./tabs/profile-tab"
+import RioLanding from "./rio-landing"
+import { Home, MessageCircle, TrendingUp, PieChart, User } from "lucide-react"
 import { Toast } from "./ui/toast"
 import { AppTour } from "./ui/app-tour"
 
 export default function RioApp() {
-  const [activeTab, setActiveTab] = useState<"save" | "chat" | "invest" | "spend">("save")
+  const [showLanding, setShowLanding] = useState(true)
+  const [activeTab, setActiveTab] = useState<"save" | "chat" | "invest" | "spend" | "profile">("save")
   const [toasts, setToasts] = useState<Array<{ id: number; message: string; type: "success" | "info" | "warning" }>>([])
   const [showTour, setShowTour] = useState(true)
   const toastIdRef = useRef(1)
+
+  const aiNotifications = [
+    "🍕 Spent ₹380 on pizza? That's 3 days of gold investment!",
+    "☕ 4 coffee runs this week = ₹200. Your Emergency Fund misses you 😢",
+    "🎯 You're ₹250 away from beating your streak record!",
+    "💰 Saved ₹500 today! Only 47 days to Goa Trip 🏝️",
+    "🔥 14-day streak! You're unstoppable! Keep it up 💪",
+    "💡 Skip one Swiggy order = ₹300 closer to your Dream Ring 💍",
+    "🏆 You unlocked 'Gold Saver' badge! ⭐",
+    "📈 Gold up 2.3% today! Good time to invest ₹500?",
+    "🎉 You're in top 18% of savers! Crushing it!",
+    "⚡ Auto-saved ₹500 to Goa Trip. Beach mode: activated 🌊",
+  ]
+
+  useEffect(() => {
+    if (!showLanding && !showTour) {
+      // Show random AI notification every 15-25 seconds
+      const showRandomNotification = () => {
+        const randomMsg = aiNotifications[Math.floor(Math.random() * aiNotifications.length)]
+        addToast(randomMsg, "info")
+      }
+
+      const intervalId = setInterval(showRandomNotification, Math.random() * 10000 + 15000)
+
+      // Show first notification after 5 seconds
+      const timeoutId = setTimeout(showRandomNotification, 5000)
+
+      return () => {
+        clearInterval(intervalId)
+        clearTimeout(timeoutId)
+      }
+    }
+  }, [showLanding, showTour])
 
   const addToast = (message: string, type: "success" | "info" | "warning" = "info") => {
     const id = toastIdRef.current++
@@ -24,33 +60,39 @@ export default function RioApp() {
   }
 
   const tabs = [
-    { id: "save" as const, icon: Home, label: "Goals" },
-    { id: "chat" as const, icon: MessageCircle, label: "Chat" },
+    { id: "save" as const, icon: Home, label: "Save" },
+    { id: "chat" as const, icon: MessageCircle, label: "Ask Rio" },
     { id: "invest" as const, icon: TrendingUp, label: "Invest" },
     { id: "spend" as const, icon: PieChart, label: "Spend" },
+    { id: "profile" as const, icon: User, label: "Profile" },
   ]
 
+  // Show landing page first
+  if (showLanding) {
+    return <RioLanding onEnter={() => setShowLanding(false)} />
+  }
+
   return (
-    <div className="w-full max-w-md mx-auto bg-gradient-to-b from-stone-50 to-amber-50 h-screen flex flex-col relative font-sans overflow-hidden">
+    <div className="w-full h-full max-h-screen md:max-h-96 mx-auto bg-gradient-to-b from-stone-50 to-amber-50 flex flex-col relative font-sans overflow-hidden">
       {/* Tab Content */}
-      <div className="flex-1 overflow-hidden flex flex-col">
+      <div className="flex-1 overflow-hidden flex flex-col min-h-0">
         {activeTab === "save" && <SaveTab addToast={addToast} />}
         {activeTab === "chat" && <ChatTab addToast={addToast} />}
         {activeTab === "invest" && <InvestTab addToast={addToast} />}
         {activeTab === "spend" && <SpendTab addToast={addToast} />}
+        {activeTab === "profile" && <ProfileTab addToast={addToast} />}
       </div>
 
       {/* Bottom Navigation */}
-      <nav className="bg-white/95 backdrop-blur-md border-t border-stone-200 flex justify-around items-center px-1 py-2 shadow-2xl">
+      <nav className="bg-white/95 backdrop-blur-md border-t border-stone-200 flex justify-around items-center px-1 py-2 shadow-2xl flex-shrink-0">
         {tabs.map((tab) => {
           const Icon = tab.icon
           return (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex flex-col items-center gap-0.5 px-3 py-2 rounded-lg transition-all duration-200 font-bold text-xs flex-1 ${
-                activeTab === tab.id ? "bg-violet-100 shadow-md" : "hover:bg-stone-100"
-              }`}
+              className={`flex flex-col items-center gap-0.5 px-3 py-2 rounded-lg transition-all duration-200 font-bold text-xs flex-1 ${activeTab === tab.id ? "bg-violet-100 shadow-md" : "hover:bg-stone-100"
+                }`}
             >
               <Icon size={20} className={activeTab === tab.id ? "text-violet-700" : "text-stone-600"} />
               <span className={activeTab === tab.id ? "text-violet-700 text-xs" : "text-stone-600 text-xs"}>
@@ -69,7 +111,7 @@ export default function RioApp() {
       </div>
 
       {/* App Tour Modal */}
-      {showTour && <AppTour onClose={() => setShowTour(false)} addToast={addToast} />}
+      {showTour && <AppTour onClose={() => setShowTour(false)} addToast={addToast} onTabChange={setActiveTab} />}
     </div>
   )
 }
