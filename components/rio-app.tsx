@@ -75,7 +75,7 @@ export default function RioApp() {
   return (
     <div className="w-full h-full max-h-screen md:max-h-96 mx-auto bg-gradient-to-b from-stone-50 to-amber-50 flex flex-col relative font-sans overflow-hidden">
       {/* Tab Content */}
-      <div className="flex-1 overflow-hidden flex flex-col min-h-0">
+      <div className="flex-1 overflow-hidden flex flex-col min-h-0 pb-16 md:pb-0">
         {activeTab === "save" && <SaveTab addToast={addToast} />}
         {activeTab === "chat" && <ChatTab addToast={addToast} />}
         {activeTab === "invest" && <InvestTab addToast={addToast} />}
@@ -83,8 +83,8 @@ export default function RioApp() {
         {activeTab === "profile" && <ProfileTab addToast={addToast} />}
       </div>
 
-      {/* Bottom Navigation */}
-      <nav className="bg-white/95 backdrop-blur-md border-t border-stone-200 flex justify-around items-center px-1 py-2 shadow-2xl flex-shrink-0">
+      {/* Bottom Navigation - Fixed on mobile, relative on desktop */}
+      <nav className="fixed md:relative bottom-0 left-0 right-0 md:left-auto md:right-auto bg-white/95 backdrop-blur-md border-t border-stone-200 flex justify-around items-center px-1 py-2 shadow-2xl flex-shrink-0 z-40">
         {tabs.map((tab) => {
           const Icon = tab.icon
           return (
@@ -104,7 +104,7 @@ export default function RioApp() {
       </nav>
 
       {/* Toast Container */}
-      <div className="fixed bottom-16 left-1/2 transform -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full px-4">
+      <div className="fixed bottom-20 md:bottom-16 left-1/2 transform -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full px-4">
         {toasts.map((toast) => (
           <Toast key={toast.id} message={toast.message} type={toast.type} />
         ))}

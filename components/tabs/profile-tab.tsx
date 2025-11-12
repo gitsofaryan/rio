@@ -109,8 +109,8 @@ export default function ProfileTab({ addToast }: ProfileTabProps) {
                             <div
                                 key={idx}
                                 className={`p-3 rounded-xl border-2 ${badge.unlocked
-                                        ? "bg-gradient-to-br from-amber-100 to-yellow-100 border-amber-300"
-                                        : "bg-stone-100 border-stone-300 opacity-50"
+                                    ? "bg-gradient-to-br from-amber-100 to-yellow-100 border-amber-300"
+                                    : "bg-stone-100 border-stone-300 opacity-50"
                                     }`}
                             >
                                 <div className="text-2xl mb-1">{badge.icon}</div>
@@ -132,17 +132,17 @@ export default function ProfileTab({ addToast }: ProfileTabProps) {
                             <div
                                 key={entry.rank}
                                 className={`flex items-center justify-between p-2 rounded-xl ${entry.isYou
-                                        ? "bg-white border-2 border-violet-500 shadow-sm"
-                                        : "bg-white/50"
+                                    ? "bg-white border-2 border-violet-500 shadow-sm"
+                                    : "bg-white/50"
                                     }`}
                             >
                                 <div className="flex items-center gap-3">
                                     <div
                                         className={`w-8 h-8 rounded-full flex items-center justify-center font-black text-sm ${entry.rank === 1
-                                                ? "bg-gradient-to-br from-yellow-400 to-orange-500 text-white"
-                                                : entry.rank === 2
-                                                    ? "bg-gradient-to-br from-gray-300 to-gray-400 text-white"
-                                                    : "bg-stone-200 text-stone-700"
+                                            ? "bg-gradient-to-br from-yellow-400 to-orange-500 text-white"
+                                            : entry.rank === 2
+                                                ? "bg-gradient-to-br from-gray-300 to-gray-400 text-white"
+                                                : "bg-stone-200 text-stone-700"
                                             }`}
                                     >
                                         {entry.rank}
@@ -181,12 +181,87 @@ export default function ProfileTab({ addToast }: ProfileTabProps) {
                     </div>
                 </div>
 
+                {/* Rio Journal - AI Reflections */}
+                <div className="bg-gradient-to-br from-amber-100 to-yellow-200 rounded-2xl p-4 shadow-md border border-amber-300">
+                    <p className="text-sm font-black text-amber-900 mb-2 flex items-center gap-1">
+                        ✨ Rio's Journal
+                    </p>
+                    <div className="space-y-2">
+                        <div className="bg-white/60 rounded-xl p-3">
+                            <p className="text-xs text-stone-600 font-medium mb-1">This Week</p>
+                            <p className="text-sm text-stone-900 font-bold">
+                                You saved ₹3,200 this month! 🥳 That's 22% more than last month. Keep crushing it!
+                            </p>
+                        </div>
+                        <div className="bg-white/60 rounded-xl p-3">
+                            <p className="text-xs text-stone-600 font-medium mb-1">Smart Insight</p>
+                            <p className="text-sm text-stone-900 font-bold">
+                                You're doing better than 92% of users this week! 🏆
+                            </p>
+                        </div>
+                        <div className="bg-white/60 rounded-xl p-3">
+                            <p className="text-xs text-stone-600 font-medium mb-1">Rio's Tip</p>
+                            <p className="text-sm text-stone-900 font-bold">
+                                Skip 2 Swiggy orders this week = Goa Trip 3 days closer! 🌴
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Account Management */}
+                <div className="bg-white rounded-2xl p-4 shadow-md border border-stone-200">
+                    <p className="text-sm font-black text-stone-900 mb-3">Account Settings</p>
+                    <div className="space-y-2">
+                        <button
+                            onClick={() => addToast("UPI account connected!", "success")}
+                            className="w-full py-2.5 bg-gradient-to-r from-blue-50 to-indigo-50 border border-indigo-200 rounded-xl text-indigo-900 font-bold text-xs hover:shadow-md active:scale-95 transition flex items-center justify-between px-3"
+                        >
+                            <span>🔗 Connect UPI Account</span>
+                            <span className="text-green-600 text-xs">●</span>
+                        </button>
+                        <button
+                            onClick={() => addToast("Bank account linked!", "success")}
+                            className="w-full py-2.5 bg-gradient-to-r from-green-50 to-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 font-bold text-xs hover:shadow-md active:scale-95 transition flex items-center justify-between px-3"
+                        >
+                            <span>🏦 Link Bank Account</span>
+                            <span className="text-gray-400 text-xs">○</span>
+                        </button>
+                        <button
+                            onClick={() => addToast("Notifications configured!", "info")}
+                            className="w-full py-2.5 bg-gradient-to-r from-purple-50 to-pink-50 border border-pink-200 rounded-xl text-pink-900 font-bold text-xs hover:shadow-md active:scale-95 transition flex items-center justify-between px-3"
+                        >
+                            <span>🔔 Notification Settings</span>
+                        </button>
+                    </div>
+                    <p className="text-xs text-stone-500 mt-3 text-center">
+                        🔒 100% secure. Rio never stores your data.
+                    </p>
+                </div>
+
                 <button
                     onClick={() => addToast("Invite sent!", "success")}
-                    className="w-full py-2 bg-gradient-to-r from-violet-500 to-purple-600 text-white rounded-xl font-bold text-xs hover:shadow-md active:scale-95 transition shadow-sm"
+                    className="w-full py-2.5 bg-gradient-to-r from-violet-500 to-purple-600 text-white rounded-xl font-bold text-sm hover:shadow-md active:scale-95 transition shadow-sm"
                 >
                     Invite Friends & Earn ₹100
                 </button>
+
+                {/* Help & Support */}
+                <div className="pb-2">
+                    <div className="flex gap-2">
+                        <button
+                            onClick={() => addToast("Help center opened!", "info")}
+                            className="flex-1 py-2 bg-stone-100 text-stone-700 rounded-xl font-bold text-xs hover:bg-stone-200 active:scale-95 transition"
+                        >
+                            Help & Support
+                        </button>
+                        <button
+                            onClick={() => addToast("Logging out...", "info")}
+                            className="flex-1 py-2 bg-red-100 text-red-700 rounded-xl font-bold text-xs hover:bg-red-200 active:scale-95 transition"
+                        >
+                            Logout
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     )

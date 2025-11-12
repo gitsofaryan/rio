@@ -94,7 +94,7 @@ export default function SaveTab({ addToast }: SaveTabProps) {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-black text-amber-900">My Goals</h1>
-            <p className="text-xs text-stone-600 font-semibold mt-1">Save for your dreams</p>
+            <p className="text-xs text-stone-600 font-semibold mt-1">Small steps. Big dreams 🎯</p>
           </div>
           {/* Streak Counter */}
           <div className="bg-gradient-to-r from-orange-400 to-red-500 rounded-full px-4 py-2 shadow-lg">

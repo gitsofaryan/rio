@@ -39,11 +39,17 @@ export default function RioLanding({ onEnter }: RioLandingProps) {
                 </div>
 
                 {/* Title */}
-                <h1 className="text-5xl font-black text-white mb-3 text-center tracking-tight">
+                <h1 className="text-5xl font-black text-white mb-2 text-center tracking-tight">
                     Rio
                 </h1>
-                <p className="text-xl text-white/90 font-bold mb-8 text-center max-w-xs">
-                    Your AI money coach that talks back ✨
+                <p className="text-sm text-white/80 font-medium mb-3 text-center">
+                    by Jar
+                </p>
+                <p className="text-xl text-white/95 font-bold mb-2 text-center max-w-xs">
+                    Your AI Money Coach
+                </p>
+                <p className="text-base text-white/90 font-medium mb-8 text-center max-w-xs">
+                    Save smarter. Spend wiser. Feel richer.
                 </p>
 
                 {/* Feature Pills */}

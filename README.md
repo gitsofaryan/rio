@@ -5,6 +5,8 @@
 [![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/gitsofaryans-projects/v0-rio-app-prototype)
 [![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/uAEKe7wX1RJ)
 
+> 📋 **[View Complete UX Blueprint Checklist](./UX_CHECKLIST.md)** — Full implementation status of all 50+ features
+
 ---
 
 ## 🎯 **What is Rio?**
@@ -12,6 +14,8 @@
 Rio is an AI-powered savings and habit coach built for young Indians. It connects to your spending patterns (simulated via UPI/SMS in prototype), auto-saves small amounts in digital gold, and helps users set meaningful financial goals through an empathetic AI personality that motivates and playfully coaches users.
 
 **Think: Cleo + Jar, but made for India.**
+
+**Built for Jar APM Application** — A comprehensive product prototype demonstrating end-to-end UX thinking, behavioral design, and technical execution.
 
 ---
 
