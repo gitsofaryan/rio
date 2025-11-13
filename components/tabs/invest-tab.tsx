@@ -1,5 +1,13 @@
 "use client"
-import { TrendingUp, Zap, Settings, Calendar, IndianRupee } from "lucide-react"
+import {
+  FaBitcoin, FaChartLine, FaCoins, FaGem, FaRocket,
+  FaTrophy, FaFire, FaBolt, FaChartPie, FaCog, FaRupeeSign, FaCalendarAlt
+} from "react-icons/fa"
+import {
+  GiGoldBar, GiDiamonds, GiTwoCoins, GiReceiveMoney, GiPayMoney
+} from "react-icons/gi"
+import { RiStockFill } from "react-icons/ri"
+import { MdTrendingUp } from "react-icons/md"
 import { useState } from "react"
 
 interface InvestTabProps {
@@ -61,48 +69,60 @@ export default function InvestTab({ addToast }: InvestTabProps) {
   }
 
   return (
-    <div className="h-full flex flex-col bg-gradient-to-b from-stone-50 via-amber-50 to-stone-50">
+    <div className="h-full flex flex-col bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
       {/* Header */}
-      <div className="px-5 pt-4 pb-2 shrink-0 border-b border-amber-200">
+      <div className="px-5 pt-4 pb-3 shrink-0 border-b-2 border-purple-200 bg-gradient-to-r from-indigo-50 to-purple-50">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-black text-stone-900">Investments</h1>
-            <p className="text-xs text-stone-600 font-semibold mt-0.5">Build wealth passively</p>
+            <h1 className="text-2xl font-black text-purple-900 flex items-center gap-2">
+              <FaChartLine className="text-purple-600" /> Invest
+            </h1>
+            <p className="text-xs text-purple-700 font-bold mt-1">Money making money! 💸🚀</p>
           </div>
           <button
             onClick={() => setShowAutoInvestModal(true)}
-            className="bg-gradient-to-r from-violet-500 to-purple-600 text-white p-2 rounded-full shadow-md hover:shadow-lg active:scale-95 transition"
+            className="bg-gradient-to-r from-violet-500 to-purple-600 text-white p-2.5 rounded-xl shadow-lg hover:shadow-xl active:scale-95 transition border-2 border-purple-700"
           >
-            <Settings size={18} />
+            <FaCog size={20} />
           </button>
         </div>
       </div>
 
       {/* Investments - All scrolls */}
-      <div className="flex-1 overflow-y-auto px-5 space-y-3 py-4 min-h-0">
+      <div className="flex-1 overflow-y-auto px-5 space-y-4 py-4 min-h-0">
         {/* Portfolio Value */}
-        <div className="pt-2 pb-2">
-          <div className="bg-gradient-to-r from-emerald-400 to-teal-500 rounded-2xl p-4 shadow-md">
-            <p className="text-white/95 text-xs mb-0.5 font-medium">Portfolio Value</p>
-            <p className="text-white text-2xl font-black">₹18,700</p>
-            <p className="text-white/80 text-xs mt-1 font-semibold flex items-center gap-1">
-              <TrendingUp size={12} /> +3.8% this month
-            </p>
+        <div className="bg-gradient-to-br from-emerald-100 to-teal-200 rounded-2xl p-4 shadow-lg border-2 border-emerald-300">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <FaChartPie className="text-emerald-700" size={18} />
+                <p className="text-xs text-emerald-800 font-black uppercase tracking-wide">Portfolio Power</p>
+              </div>
+              <p className="text-3xl font-black text-emerald-900">₹18,700</p>
+              <div className="flex items-center gap-1 mt-1">
+                <MdTrendingUp size={14} className="text-emerald-600" />
+                <p className="text-xs font-bold text-emerald-700">+3.8% this month 🔥</p>
+              </div>
+            </div>
+            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center shadow-lg">
+              <FaRocket className="text-white" size={28} />
+            </div>
           </div>
         </div>
 
         {/* Smart Score */}
-        <div className="pb-2">
-          <div className="bg-gradient-to-br from-amber-200 to-orange-300 rounded-2xl p-4 shadow-md border border-amber-400">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-amber-900 font-bold mb-0.5">Smart Score</p>
-                <p className="text-2xl font-black text-amber-950">89/100</p>
+        <div className="bg-gradient-to-br from-amber-100 to-orange-200 rounded-2xl p-4 shadow-lg border-2 border-amber-300">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <FaTrophy className="text-amber-700" size={18} />
+                <p className="text-xs text-amber-900 font-black uppercase">Investment IQ</p>
               </div>
-              <div className="text-right">
-                <p className="text-xs font-bold text-amber-900">Better than</p>
-                <p className="font-black text-lg text-amber-950">82%</p>
-              </div>
+              <p className="text-3xl font-black text-amber-950">89<span className="text-lg">/100</span></p>
+              <p className="text-xs font-bold text-amber-800 mt-1">Genius level! 🧠✨</p>
+            </div>
+            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg">
+              <FaTrophy className="text-white" size={28} />
             </div>
           </div>
         </div>
@@ -121,7 +141,7 @@ export default function InvestTab({ addToast }: InvestTabProps) {
                   <p className={`text-xl font-black ${inv.textColor}`}>₹{inv.balance.toLocaleString()}</p>
                 </div>
                 <p className="text-green-600 font-black text-sm flex items-center gap-1">
-                  <TrendingUp size={14} /> +{inv.change}%
+                  <MdTrendingUp size={14} /> +{inv.change}%
                 </p>
               </div>
               <div className="w-full h-2 bg-stone-300 rounded-full overflow-hidden mb-2">
@@ -145,7 +165,7 @@ export default function InvestTab({ addToast }: InvestTabProps) {
         <div className="pb-2">
           <div className="bg-gradient-to-br from-purple-200 to-pink-300 rounded-2xl p-3 shadow-md border border-purple-400">
             <p className="text-xs text-purple-900 font-bold mb-1 flex items-center gap-1">
-              <Zap size={14} /> Rio's Tip
+              <FaBolt size={14} /> Rio's Tip
             </p>
             <p className="text-xs text-purple-900 font-medium">Gold up 2.3% this week. Convert ₹500?</p>
             <button
@@ -215,8 +235,8 @@ export default function InvestTab({ addToast }: InvestTabProps) {
                 <button
                   onClick={() => setSelectedAsset("gold")}
                   className={`p-3 rounded-xl border-2 transition-all ${selectedAsset === "gold"
-                      ? "border-amber-400 bg-gradient-to-br from-amber-100 to-yellow-100 shadow-md"
-                      : "border-stone-200 bg-stone-50 hover:border-stone-300"
+                    ? "border-amber-400 bg-gradient-to-br from-amber-100 to-yellow-100 shadow-md"
+                    : "border-stone-200 bg-stone-50 hover:border-stone-300"
                     }`}
                 >
                   <p className="text-2xl mb-1">💛</p>
@@ -226,8 +246,8 @@ export default function InvestTab({ addToast }: InvestTabProps) {
                 <button
                   onClick={() => setSelectedAsset("bitcoin")}
                   className={`p-3 rounded-xl border-2 transition-all ${selectedAsset === "bitcoin"
-                      ? "border-orange-400 bg-gradient-to-br from-orange-100 to-red-100 shadow-md"
-                      : "border-stone-200 bg-stone-50 hover:border-stone-300"
+                    ? "border-orange-400 bg-gradient-to-br from-orange-100 to-red-100 shadow-md"
+                    : "border-stone-200 bg-stone-50 hover:border-stone-300"
                     }`}
                 >
                   <p className="text-2xl mb-1">₿</p>
@@ -240,7 +260,7 @@ export default function InvestTab({ addToast }: InvestTabProps) {
             {/* Frequency Selection */}
             <div className="mb-5">
               <p className="text-xs font-black text-stone-900 mb-2 uppercase tracking-wide flex items-center gap-1">
-                <Calendar size={12} /> Investment Frequency
+                <FaCalendarAlt size={12} /> Investment Frequency
               </p>
               <div className="grid grid-cols-3 gap-2">
                 {frequencyOptions.map((freq) => (
@@ -248,8 +268,8 @@ export default function InvestTab({ addToast }: InvestTabProps) {
                     key={freq.id}
                     onClick={() => setFrequency(freq.id)}
                     className={`p-3 rounded-xl border-2 transition-all ${frequency === freq.id
-                        ? "border-violet-400 bg-gradient-to-br from-violet-100 to-purple-100 shadow-md"
-                        : "border-stone-200 bg-stone-50 hover:border-stone-300"
+                      ? "border-violet-400 bg-gradient-to-br from-violet-100 to-purple-100 shadow-md"
+                      : "border-stone-200 bg-stone-50 hover:border-stone-300"
                       }`}
                   >
                     <p className="text-xl mb-1">{freq.emoji}</p>
@@ -262,7 +282,7 @@ export default function InvestTab({ addToast }: InvestTabProps) {
             {/* Amount Selection */}
             <div className="mb-5">
               <p className="text-xs font-black text-stone-900 mb-2 uppercase tracking-wide flex items-center gap-1">
-                <IndianRupee size={12} /> Investment Amount
+                <FaRupeeSign size={12} /> Investment Amount
               </p>
               <div className="grid grid-cols-3 gap-2 mb-3">
                 {amountPresets.map((preset) => (
@@ -270,8 +290,8 @@ export default function InvestTab({ addToast }: InvestTabProps) {
                     key={preset}
                     onClick={() => setAmount(preset)}
                     className={`py-2 px-3 rounded-xl border-2 transition-all ${amount === preset
-                        ? "border-emerald-400 bg-gradient-to-br from-emerald-100 to-teal-100 shadow-md"
-                        : "border-stone-200 bg-stone-50 hover:border-stone-300"
+                      ? "border-emerald-400 bg-gradient-to-br from-emerald-100 to-teal-100 shadow-md"
+                      : "border-stone-200 bg-stone-50 hover:border-stone-300"
                       }`}
                   >
                     <p className="text-sm font-black text-stone-900">₹{preset}</p>
@@ -324,7 +344,7 @@ export default function InvestTab({ addToast }: InvestTabProps) {
             {/* AI Insight */}
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4">
               <p className="text-xs text-amber-900 font-bold flex items-center gap-1 mb-1">
-                <Zap size={12} /> Rio's Insight
+                <FaBolt size={12} /> Rio's Insight
               </p>
               <p className="text-xs text-amber-900 font-medium">
                 {frequency === "daily" && amount >= 500 && "Great choice! Daily investing builds discipline. You'll invest ₹" + (amount * 30) + "/month 💪"}

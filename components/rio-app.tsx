@@ -7,7 +7,7 @@ import InvestTab from "./tabs/invest-tab"
 import SpendTab from "./tabs/spend-tab"
 import ProfileTab from "./tabs/profile-tab"
 import RioLanding from "./rio-landing"
-import { Home, MessageCircle, TrendingUp, PieChart, User } from "lucide-react"
+import { FaChartLine, FaComments, FaDollarSign, FaChartPie, FaUserCircle } from "react-icons/fa"
 import { Toast } from "./ui/toast"
 import { AppTour } from "./ui/app-tour"
 
@@ -60,11 +60,11 @@ export default function RioApp() {
   }
 
   const tabs = [
-    { id: "save" as const, icon: Home, label: "Save" },
-    { id: "chat" as const, icon: MessageCircle, label: "Ask Rio" },
-    { id: "invest" as const, icon: TrendingUp, label: "Invest" },
-    { id: "spend" as const, icon: PieChart, label: "Spend" },
-    { id: "profile" as const, icon: User, label: "Profile" },
+    { id: "save" as const, icon: FaChartLine, label: "Save" },
+    { id: "chat" as const, icon: FaComments, label: "Ask Rio" },
+    { id: "invest" as const, icon: FaDollarSign, label: "Invest" },
+    { id: "spend" as const, icon: FaChartPie, label: "Spend" },
+    { id: "profile" as const, icon: FaUserCircle, label: "Profile" },
   ]
 
   // Show landing page first
@@ -104,9 +104,19 @@ export default function RioApp() {
       </nav>
 
       {/* Toast Container */}
-      <div className="fixed bottom-20 md:bottom-16 left-1/2 transform -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full px-4">
+      <div
+        className={`fixed z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full px-4 ${activeTab === "chat"
+          ? "top-16 right-2 md:right-4 left-auto transform-none"
+          : "bottom-20 md:bottom-16 left-1/2 transform -translate-x-1/2"
+          }`}
+      >
         {toasts.map((toast) => (
-          <Toast key={toast.id} message={toast.message} type={toast.type} />
+          <Toast
+            key={toast.id}
+            message={toast.message}
+            type={toast.type}
+            position={activeTab === "chat" ? "top-right" : "bottom"}
+          />
         ))}
       </div>
 

@@ -1,6 +1,15 @@
 "use client"
 
-import { Trophy, Award, Flame, Target, TrendingUp, Calendar } from "lucide-react"
+import {
+    FaTrophy, FaMedal, FaCrown, FaFire, FaStar, FaGem,
+    FaUserCircle, FaChartLine, FaAward, FaGift, FaCalendarAlt, FaUsers
+} from "react-icons/fa"
+import {
+    GiTrophy, GiDiamondTrophy, GiRibbonMedal, GiLaurels
+} from "react-icons/gi"
+import { RiVipCrownFill } from "react-icons/ri"
+import { HiSparkles } from "react-icons/hi"
+import { MdTrendingUp } from "react-icons/md"
 
 interface ProfileTabProps {
     addToast: (message: string, type: "success" | "info" | "warning") => void
@@ -36,18 +45,28 @@ export default function ProfileTab({ addToast }: ProfileTabProps) {
     ]
 
     const stats = [
-        { label: "Total Saved", value: "₹45,000", icon: Target, color: "from-green-400 to-emerald-500" },
-        { label: "Current Streak", value: "14 days", icon: Flame, color: "from-orange-400 to-red-500" },
-        { label: "Smart Score", value: "89/100", icon: TrendingUp, color: "from-purple-400 to-pink-500" },
-        { label: "Member Since", value: "Aug 2024", icon: Calendar, color: "from-blue-400 to-cyan-500" },
+        { label: "Total Saved", value: "₹45,000", icon: FaChartLine, color: "from-green-400 to-emerald-500" },
+        { label: "Current Streak", value: "14 days", icon: FaFire, color: "from-orange-400 to-red-500" },
+        { label: "Smart Score", value: "89/100", icon: MdTrendingUp, color: "from-purple-400 to-pink-500" },
+        { label: "Member Since", value: "Aug 2024", icon: FaCalendarAlt, color: "from-blue-400 to-cyan-500" },
     ]
 
     return (
-        <div className="h-full flex flex-col bg-gradient-to-b from-stone-50 via-violet-50 to-stone-50">
+        <div className="h-full flex flex-col bg-gradient-to-br from-violet-50 via-pink-50 to-purple-50">
             {/* Header */}
-            <div className="px-5 pt-4 pb-2 shrink-0 border-b border-violet-200">
-                <h1 className="text-2xl font-black text-stone-900">Profile</h1>
-                <p className="text-xs text-stone-600 font-semibold mt-0.5">Your savings journey</p>
+            <div className="px-5 pt-4 pb-3 shrink-0 border-b-2 border-violet-200 bg-gradient-to-r from-violet-50 to-pink-50">
+                <div className="flex items-center justify-between">
+                    <div>
+                        <h1 className="text-2xl font-black text-violet-900 flex items-center gap-2">
+                            <FaUserCircle className="text-violet-600" /> Profile
+                        </h1>
+                        <p className="text-xs text-violet-700 font-bold mt-1">Your legendary savings journey! 🌟</p>
+                    </div>
+                    <div className="flex items-center gap-1 bg-amber-100 px-3 py-1.5 rounded-full border-2 border-amber-300">
+                        <RiVipCrownFill size={16} className="text-amber-600" />
+                        <span className="text-xs font-black text-amber-900">VIP</span>
+                    </div>
+                </div>
             </div>
 
             {/* Profile Content - Scrollable */}
@@ -101,7 +120,7 @@ export default function ProfileTab({ addToast }: ProfileTabProps) {
                 {/* Badges */}
                 <div className="bg-white rounded-2xl p-4 shadow-md border border-stone-200">
                     <div className="flex items-center gap-2 mb-3">
-                        <Award size={18} className="text-amber-600" />
+                        <FaAward size={18} className="text-amber-600" />
                         <p className="text-sm font-black text-stone-900">Achievements</p>
                     </div>
                     <div className="grid grid-cols-2 gap-2">
@@ -124,7 +143,7 @@ export default function ProfileTab({ addToast }: ProfileTabProps) {
                 {/* Leaderboard */}
                 <div className="bg-gradient-to-br from-violet-200 to-purple-300 rounded-2xl p-4 shadow-md border border-violet-400">
                     <div className="flex items-center gap-2 mb-3">
-                        <Trophy size={18} className="text-violet-900" />
+                        <FaTrophy size={18} className="text-violet-900" />
                         <p className="text-sm font-black text-violet-900">Savings Leaderboard</p>
                     </div>
                     <div className="space-y-2">
@@ -238,12 +257,112 @@ export default function ProfileTab({ addToast }: ProfileTabProps) {
                     </p>
                 </div>
 
-                <button
-                    onClick={() => addToast("Invite sent!", "success")}
-                    className="w-full py-2.5 bg-gradient-to-r from-violet-500 to-purple-600 text-white rounded-xl font-bold text-sm hover:shadow-md active:scale-95 transition shadow-sm"
-                >
-                    Invite Friends & Earn ₹100
-                </button>
+                {/* Refer & Earn Section */}
+                <div className="bg-gradient-to-br from-violet-500 via-purple-500 to-pink-500 rounded-2xl p-5 shadow-lg border border-violet-400 relative overflow-hidden">
+                    {/* Background Pattern */}
+                    <div className="absolute inset-0 opacity-10">
+                        <div className="absolute top-0 right-0 w-32 h-32 bg-white rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                        <div className="absolute bottom-0 left-0 w-24 h-24 bg-white rounded-full translate-y-1/2 -translate-x-1/2"></div>
+                    </div>
+
+                    <div className="relative z-10">
+                        <div className="flex items-center justify-between mb-3">
+                            <div>
+                                <p className="text-lg font-black text-white flex items-center gap-2">
+                                    🎁 Refer & Earn
+                                </p>
+                                <p className="text-xs text-violet-100 font-medium mt-1">
+                                    Unlimited rewards. No limits! 🚀
+                                </p>
+                            </div>
+                            <div className="bg-white/20 backdrop-blur-sm rounded-xl px-3 py-2 border border-white/30">
+                                <p className="text-xs text-white/80 font-medium">You've earned</p>
+                                <p className="text-xl font-black text-white">₹400</p>
+                            </div>
+                        </div>
+
+                        {/* How it works */}
+                        <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 mb-3 border border-white/20">
+                            <p className="text-xs font-bold text-white mb-3">How it works:</p>
+                            <div className="space-y-2">
+                                <div className="flex items-start gap-2">
+                                    <span className="text-white/90 text-base">1️⃣</span>
+                                    <p className="text-xs text-white/90 font-medium">
+                                        Share your code with friends
+                                    </p>
+                                </div>
+                                <div className="flex items-start gap-2">
+                                    <span className="text-white/90 text-base">2️⃣</span>
+                                    <p className="text-xs text-white/90 font-medium">
+                                        They get <span className="font-black text-yellow-300">₹50 bonus</span> on signup
+                                    </p>
+                                </div>
+                                <div className="flex items-start gap-2">
+                                    <span className="text-white/90 text-base">3️⃣</span>
+                                    <p className="text-xs text-white/90 font-medium">
+                                        You get <span className="font-black text-yellow-300">₹100 cashback</span> when they complete first goal 🎯
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Referral Code */}
+                        <div className="bg-white rounded-xl p-3 mb-3 flex items-center justify-between">
+                            <div>
+                                <p className="text-xs text-stone-600 font-medium mb-1">Your Referral Code</p>
+                                <p className="text-2xl font-black text-violet-600 tracking-wider">RAHUL100</p>
+                            </div>
+                            <button
+                                onClick={() => {
+                                    navigator.clipboard.writeText("RAHUL100")
+                                    addToast("Code copied! Share with friends 🎉", "success")
+                                }}
+                                className="bg-gradient-to-r from-violet-500 to-purple-600 text-white px-4 py-2 rounded-lg font-bold text-xs hover:shadow-md active:scale-95 transition"
+                            >
+                                📋 Copy
+                            </button>
+                        </div>
+
+                        {/* Referral Stats */}
+                        <div className="grid grid-cols-3 gap-2 mb-3">
+                            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-2 border border-white/20 text-center">
+                                <p className="text-2xl font-black text-white">4</p>
+                                <p className="text-[10px] text-white/80 font-medium mt-1">Friends Joined</p>
+                            </div>
+                            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-2 border border-white/20 text-center">
+                                <p className="text-2xl font-black text-yellow-300">₹400</p>
+                                <p className="text-[10px] text-white/80 font-medium mt-1">Total Earned</p>
+                            </div>
+                            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-2 border border-white/20 text-center">
+                                <p className="text-2xl font-black text-green-300">₹200</p>
+                                <p className="text-[10px] text-white/80 font-medium mt-1">Pending</p>
+                            </div>
+                        </div>
+
+                        {/* Share Buttons */}
+                        <div className="grid grid-cols-2 gap-2">
+                            <button
+                                onClick={() => addToast("Opening WhatsApp...", "info")}
+                                className="bg-green-500 hover:bg-green-600 text-white py-2.5 rounded-lg font-bold text-xs active:scale-95 transition flex items-center justify-center gap-1"
+                            >
+                                <span>💬</span> WhatsApp
+                            </button>
+                            <button
+                                onClick={() => addToast("Share link copied!", "success")}
+                                className="bg-white hover:bg-gray-50 text-violet-600 py-2.5 rounded-lg font-bold text-xs active:scale-95 transition flex items-center justify-center gap-1"
+                            >
+                                <span>🔗</span> Share Link
+                            </button>
+                        </div>
+
+                        {/* Bonus Incentive */}
+                        <div className="mt-3 bg-yellow-300/20 backdrop-blur-sm rounded-lg p-2 border border-yellow-300/30">
+                            <p className="text-xs text-yellow-100 font-bold text-center">
+                                🎊 Refer 10 friends → Get <span className="text-yellow-300">₹1,000 bonus!</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
 
                 {/* Help & Support */}
                 <div className="pb-2">

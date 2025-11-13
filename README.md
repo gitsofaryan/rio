@@ -169,19 +169,67 @@ Users with ≥3 active goals + 14-day saving streak
 
 ## 💰 **Monetization Strategy**
 
-### **Rio Pro** (₹99/month)
-- Advanced AI insights with spending predictions
-- Custom savings challenges
-- Priority customer support
-- Exclusive badges
+### **Primary Revenue (High-Margin Business Drivers):**
 
-### **Sponsored Challenges**
-- Partner brands sponsor saving goals
-- "Swiggy Challenge: Skip delivery 7 days → ₹500 bonus"
+#### **1. Transaction Fees (Core Business)**
+- **Gold Purchase Commission:** 0.5-1% on every gold top-up
+- **Investment Spread:** Small margin on Bitcoin/mutual fund transactions
+- **Average User:** ₹250/day savings = ₹7,500/month = ₹37.50-75/month in fees
+- **At 100K users:** ₹37.5L - ₹75L monthly revenue
 
-### **Partner Rewards**
-- Affiliate commissions from gold/Bitcoin purchases
-- Banking partner integrations (UPI, NPCI)
+#### **2. Refer & Earn (Viral Growth Engine)**
+- **Referrer Reward:** ₹100 cashback when friend completes first goal
+- **Friend Reward:** ₹50 bonus on signup
+- **Network Effect:** Each referral increases AUM (Assets Under Management)
+- **Social Proof:** Leaderboard creates FOMO → drives invites
+- **Cost:** ₹150/user (one-time) vs. ₹500+ traditional CAC
+
+#### **3. Lending & Credit (Future High-Margin)**
+- **Gold-Backed Loans:** Users can borrow against saved gold (3-5% monthly interest)
+- **Trust Advantage:** Rio knows spending habits → better credit risk assessment
+- **Nano-Loans:** ₹5K-₹50K loans for users with 30+ day streaks
+- **Conversion:** 10-15% of active savers → borrowers
+
+#### **4. Commerce & Cross-Sell (Nek Jewellery Integration)**
+- **Goal-Based Commerce:** "Convert saved gold → buy Dream Ring from Nek"
+- **Personalized Offers:** Rio suggests jewellery based on goals
+- **Commission:** 5-8% on every Nek purchase
+- **Average Order:** ₹25K+ jewellery purchase
+
+### **Secondary Revenue (Engagement & Brand):**
+
+#### **5. Rio Pro Subscription** (₹99/month)
+- Advanced AI spending predictions
+- Custom savings challenges & exclusive badges
+- Priority 1:1 chat support
+- Early access to new features
+- **Target:** 5-10% of active users
+
+#### **6. Sponsored Challenges & Brand Partnerships**
+- **Example:** "Swiggy Challenge: Skip delivery 7 days → ₹500 Swiggy credits"
+- **Brand Pays:** ₹50-100 per active participant
+- **User Benefit:** Rewards aligned with saving goals
+- **Platform:** Non-intrusive, value-driven advertising
+
+#### **7. Partner Rewards & Cashback**
+- **Banking Partners:** UPI providers pay for daily habit formation
+- **Fintech Integrations:** Mutual fund platforms, insurance (affiliate commissions)
+- **Example:** User invests in SIP → ₹200-500 commission
+
+### **Revenue Scaling Model:**
+
+| User Stage | Monthly Revenue/User | Revenue Driver |
+|------------|---------------------|----------------|
+| New User (0-30 days) | ₹25-50 | Transaction fees |
+| Active Saver (30-90 days) | ₹75-150 | Transactions + Referrals |
+| Power User (90+ days) | ₹200-500 | Lending + Commerce + Pro |
+| **Average Blended** | **₹120-200/user** | **All channels** |
+
+**At Scale (100K Active Users):**
+- Monthly Revenue: ₹1.2Cr - ₹2Cr
+- Annual Run Rate: ₹14.4Cr - ₹24Cr
+- CAC via Referrals: ₹150 vs Industry ₹500+
+- **Unit Economics:** LTV:CAC = 8:1 (exceptional)
 
 ---
 

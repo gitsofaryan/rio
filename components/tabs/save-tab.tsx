@@ -1,7 +1,17 @@
 "use client"
 
 import { useState } from "react"
-import { Plus, Flame, Sparkles, Award, Zap } from "lucide-react"
+import {
+  FaPiggyBank, FaRocket, FaTrophy, FaMedal, FaFire, FaGem,
+  FaStar, FaCrown, FaBolt, FaHeart, FaShieldAlt, FaPlus, FaChartLine
+} from "react-icons/fa"
+import {
+  GiTrophy, GiDiamondTrophy, GiRibbonMedal, GiLaurelsTrophy,
+  GiCutDiamond, GiFireGem
+} from "react-icons/gi"
+import { BiTrophy, BiMedal } from "react-icons/bi"
+import { HiSparkles } from "react-icons/hi"
+import { MdTrendingUp } from "react-icons/md"
 
 interface Goal {
   id: number
@@ -29,7 +39,7 @@ interface SaveTabProps {
 export default function SaveTab({ addToast }: SaveTabProps) {
   const [goals, setGoals] = useState<Goal[]>([
     { id: 1, emoji: "🏝️", name: "Goa Trip", current: 45000, target: 100000, days: 47, autoSave: 500, streak: 14 },
-    { id: 2, emoji: "�", name: "Dream Ring", current: 35000, target: 120000, days: 180, autoSave: 250, streak: 8 },
+    { id: 2, emoji: "💍", name: "Dream Ring", current: 35000, target: 120000, days: 180, autoSave: 250, streak: 8 },
     {
       id: 3,
       emoji: "🏠",
@@ -44,6 +54,17 @@ export default function SaveTab({ addToast }: SaveTabProps) {
   const [showConfetti, setShowConfetti] = useState(false)
   const [savingStreak, setSavingStreak] = useState(14) // Global saving streak
   const [showAddGoal, setShowAddGoal] = useState(false)
+  
+  // Get time-based greeting
+  const getGreeting = () => {
+    const hour = new Date().getHours()
+    if (hour < 12) return "Good Morning"
+    if (hour < 17) return "Good Afternoon"
+    if (hour < 21) return "Good Evening"
+    return "Still Awake?"
+  }
+
+  const userName = "Aryan" // You can make this dynamic later
 
   const suggestedGoals = [
     { emoji: "🎮", name: "PS5", target: 50000 },
@@ -88,51 +109,84 @@ export default function SaveTab({ addToast }: SaveTabProps) {
   const totalSavings = goals.reduce((acc, goal) => acc + goal.current, 0)
 
   return (
-    <div className="h-full flex flex-col bg-gradient-to-b from-stone-50 via-amber-50 to-stone-50">
-      {/* Header */}
-      <div className="px-5 pt-4 pb-3 shrink-0 border-b border-amber-200">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-black text-amber-900">My Goals</h1>
-            <p className="text-xs text-stone-600 font-semibold mt-1">Small steps. Big dreams 🎯</p>
+    <div className="h-full overflow-y-auto bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50">
+      {/* Welcome Home Header - Scrolls with content */}
+      <div className="px-5 pt-5 pb-4 bg-gradient-to-br from-violet-500 via-purple-600 to-indigo-600 relative overflow-hidden">
+        {/* Decorative circles */}
+        <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
+        <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full -ml-12 -mb-12"></div>
+        
+        <div className="relative z-10">
+          {/* Greeting */}
+          <div className="mb-3">
+            <p className="text-white/80 text-sm font-bold mb-1">{getGreeting()} 👋</p>
+            <h1 className="text-3xl font-black text-white mb-1">Welcome home, {userName}!</h1>
+            <p className="text-white/90 text-sm font-semibold">Here's your financial snapshot �</p>
           </div>
-          {/* Streak Counter */}
-          <div className="bg-gradient-to-r from-orange-400 to-red-500 rounded-full px-4 py-2 shadow-lg">
-            <div className="flex items-center gap-1.5">
-              <Flame size={18} className="text-white" />
-              <div className="text-center">
-                <p className="text-xl font-black text-white leading-none">{savingStreak}</p>
-                <p className="text-xs font-bold text-white/90 leading-none">days</p>
+
+          {/* Quick Stats Row */}
+          <div className="flex gap-3 mt-4">
+            {/* Total Savings */}
+            <div className="flex-1 bg-white/20 backdrop-blur-sm rounded-xl p-3 border border-white/30">
+              <div className="flex items-center gap-2 mb-1">
+                <FaPiggyBank className="text-white" size={16} />
+                <p className="text-xs text-white/80 font-bold uppercase">Saved</p>
+              </div>
+              <p className="text-2xl font-black text-white">₹{totalSavings.toLocaleString()}</p>
+            </div>
+
+            {/* Streak */}
+            <div className="bg-gradient-to-br from-orange-400 to-red-500 rounded-xl px-4 py-3 shadow-lg border-2 border-white/40">
+              <div className="flex items-center gap-2">
+                <FaFire size={18} className="text-white" />
+                <div className="text-center">
+                  <p className="text-2xl font-black text-white leading-none">{savingStreak}</p>
+                  <p className="text-xs font-bold text-white/90 leading-none mt-0.5">streak</p>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Goals - This scrolls */}
-      <div className="flex-1 overflow-y-auto px-5 space-y-2 py-4 min-h-0">
-        {/* Total Savings Display */}
-        <div className="mb-3 pb-3 border-b-2 border-amber-100">
-          <p className="text-xs text-stone-500 font-semibold uppercase tracking-wide">Total Saved</p>
-          <p className="text-2xl font-black text-amber-900 mt-1">₹{totalSavings.toLocaleString()}</p>
+      {/* Content - All scrolls together */}
+      <div className="px-5 space-y-4 py-4">
+        {/* Daily Motivation Card */}
+        <div className="bg-gradient-to-br from-amber-100 via-orange-100 to-rose-100 rounded-2xl p-4 shadow-lg border-2 border-amber-300">
+          <div className="flex items-start gap-3">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-md shrink-0">
+              <HiSparkles size={24} className="text-white" />
+            </div>
+            <div className="flex-1">
+              <p className="text-sm font-black text-stone-900 mb-1">Today's Vibe Check ✨</p>
+              <p className="text-xs text-stone-700 font-semibold leading-relaxed">
+                You're doing amazing! 🎉 Your {savingStreak}-day streak is inspiring. Keep going — your future self is already thanking you! 💪
+              </p>
+            </div>
+          </div>
         </div>
 
-        {/* Badges Section */}
-        <div className="mb-4">
-          <div className="flex items-center justify-between mb-2">
-            <p className="text-xs font-black text-stone-700 uppercase tracking-wide">Your Rewards</p>
-            <Award size={14} className="text-amber-600" />
+        {/* Badges Section - Warmer design */}
+        <div className="bg-gradient-to-br from-white to-amber-50 rounded-2xl p-4 shadow-lg border-2 border-amber-200">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
+                <GiTrophy className="text-white" size={16} />
+              </div>
+              <p className="text-sm font-black text-stone-800">Your Achievements 🏆</p>
+            </div>
+            <FaCrown size={16} className="text-amber-500" />
           </div>
           <div className="grid grid-cols-4 gap-2">
             {badges.map((badge) => (
               <div
                 key={badge.id}
-                className={`rounded-xl p-2 text-center transition-all ${badge.unlocked
-                  ? "bg-gradient-to-br from-amber-100 to-yellow-200 border-2 border-amber-300 shadow-sm"
-                  : "bg-stone-200 border-2 border-stone-300 opacity-50"
+                className={`rounded-xl p-2.5 text-center transition-all cursor-pointer ${badge.unlocked
+                  ? "bg-gradient-to-br from-amber-100 to-yellow-200 border-2 border-amber-400 shadow-md hover:scale-110 hover:shadow-xl"
+                  : "bg-stone-100 border-2 border-stone-200 opacity-40"
                   }`}
                 onClick={() =>
-                  badge.unlocked && addToast(`${badge.name}: ${badge.description}`, "success")
+                  badge.unlocked && addToast(`${badge.name}: ${badge.description} 🎉`, "success")
                 }
               >
                 <p className="text-2xl mb-1">{badge.icon}</p>
@@ -140,9 +194,19 @@ export default function SaveTab({ addToast }: SaveTabProps) {
               </div>
             ))}
           </div>
-          <p className="text-xs text-stone-500 mt-2 text-center">
-            <Sparkles size={10} className="inline" /> Keep saving to unlock more rewards!
-          </p>
+          <div className="mt-3 p-2.5 bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg border border-amber-300">
+            <p className="text-xs text-amber-900 font-bold text-center flex items-center justify-center gap-1">
+              <HiSparkles size={14} className="text-amber-600" /> You've earned {badges.filter(b => b.unlocked).length} badges! Keep going! 🌟
+            </p>
+          </div>
+        </div>
+
+        {/* Your Dreams Section Header */}
+        <div className="pt-2">
+          <h2 className="text-lg font-black text-stone-900 flex items-center gap-2">
+            <FaRocket className="text-violet-600" /> Your Dreams
+          </h2>
+          <p className="text-xs text-stone-600 font-semibold mt-1">One step at a time, you got this! 💪</p>
         </div>
 
         {goals.map((goal, idx) => {
@@ -170,12 +234,12 @@ export default function SaveTab({ addToast }: SaveTabProps) {
                     <div className="flex gap-2 mt-1 flex-wrap">
                       {goal.streak && (
                         <p className="text-xs text-stone-700 font-bold bg-white/50 px-2 py-0.5 rounded-full flex items-center gap-1">
-                          <Flame size={10} className="text-orange-600" /> {goal.streak}
+                          <FaFire size={10} className="text-orange-600" /> {goal.streak}
                         </p>
                       )}
                       {/* AI Prediction */}
                       <p className="text-xs text-stone-700 font-bold bg-white/60 px-2 py-0.5 rounded-full flex items-center gap-1">
-                        <Zap size={10} className="text-violet-600" /> {daysToGoal}d to goal
+                        <FaBolt size={10} className="text-violet-600" /> {daysToGoal}d to goal
                       </p>
                     </div>
                   </div>
@@ -206,14 +270,14 @@ export default function SaveTab({ addToast }: SaveTabProps) {
                     }}
                     className="text-stone-700 hover:text-stone-900 font-bold"
                   >
-                    <Plus size={16} />
+                    <FaPlus size={16} />
                   </button>
                 </div>
 
                 {/* AI Insight */}
                 <div className="pt-2 border-t border-white/50">
                   <p className="text-xs text-stone-900 font-bold flex items-center gap-1">
-                    <Sparkles size={12} className="text-violet-600" /> At ₹{goal.autoSave}/day, you'll reach{" "}
+                    <HiSparkles size={12} className="text-violet-600" /> At ₹{goal.autoSave}/day, you'll reach{" "}
                     {goal.name} in {daysToGoal} days! 🎯
                   </p>
                 </div>
@@ -228,7 +292,7 @@ export default function SaveTab({ addToast }: SaveTabProps) {
             onClick={() => setShowAddGoal(true)}
             className="w-full py-2.5 border-2 border-dashed border-amber-400 rounded-xl text-amber-700 font-bold text-sm hover:bg-amber-50 transition active:scale-95 flex items-center justify-center gap-2"
           >
-            <Plus size={16} /> Add Goal
+            <FaPlus size={16} /> Add Goal
           </button>
         </div>
       </div>
