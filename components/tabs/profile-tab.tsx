@@ -30,6 +30,15 @@ interface Badge {
 }
 
 export default function ProfileTab({ addToast }: ProfileTabProps) {
+    // Get time-based greeting
+    const getGreeting = () => {
+        const hour = new Date().getHours()
+        if (hour < 12) return "Good morning"
+        if (hour < 17) return "Good afternoon"
+        if (hour < 22) return "Good evening"
+        return "Good night"
+    }
+
     const leaderboard: LeaderboardEntry[] = [
         { name: "Aryan", saved: 48500, rank: 1 },
         { name: "You", saved: 45000, rank: 2, isYou: true },
@@ -60,7 +69,7 @@ export default function ProfileTab({ addToast }: ProfileTabProps) {
                         <h1 className="text-2xl font-black text-violet-900 flex items-center gap-2">
                             <FaUserCircle className="text-violet-600" /> Profile
                         </h1>
-                        <p className="text-xs text-violet-700 font-bold mt-1">Your legendary savings journey! 🌟</p>
+                        <p className="text-xs text-violet-700 font-bold mt-1">{getGreeting()}, Rahul! 👋 Your legendary savings journey! 🌟</p>
                     </div>
                     <div className="flex items-center gap-1 bg-amber-100 px-3 py-1.5 rounded-full border-2 border-amber-300">
                         <RiVipCrownFill size={16} className="text-amber-600" />
