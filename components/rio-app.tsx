@@ -7,12 +7,14 @@ import InvestTab from "./tabs/invest-tab"
 import SpendTab from "./tabs/spend-tab"
 import ProfileTab from "./tabs/profile-tab"
 import RioLanding from "./rio-landing"
+import PrivacyShield from "./ui/privacy-shield"
 import { FaChartLine, FaComments, FaDollarSign, FaChartPie, FaUserCircle } from "react-icons/fa"
 import { Toast } from "./ui/toast"
 import { AppTour } from "./ui/app-tour"
 
 export default function RioApp() {
   const [showLanding, setShowLanding] = useState(true)
+  const [showPrivacyShield, setShowPrivacyShield] = useState(false)
   const [activeTab, setActiveTab] = useState<"save" | "chat" | "invest" | "spend" | "profile">("save")
   const [toasts, setToasts] = useState<Array<{ id: number; message: string; type: "success" | "info" | "warning" }>>([])
   const [showTour, setShowTour] = useState(true)
@@ -67,9 +69,44 @@ export default function RioApp() {
     { id: "profile" as const, icon: FaUserCircle, label: "Profile" },
   ]
 
+  // Handle SMS Permission Request
+  const handleSMSPermission = () => {
+    addToast("📱 SMS permissions granted! Rio is now tracking your spending.", "success")
+    setShowPrivacyShield(false)
+  }
+
+  // Handle Account Aggregator Selection
+  const handleAccountAggregator = () => {
+    addToast("🏦 Redirecting to RBI-approved Account Aggregator...", "info")
+    setTimeout(() => {
+      addToast("✅ Account connected via Sahamati! Most secure method.", "success")
+      setShowPrivacyShield(false)
+    }, 2000)
+  }
+
+  // Handle Skip Privacy Shield
+  const handleSkipPrivacyShield = () => {
+    addToast("⏭️ You can connect SMS later from Profile settings", "info")
+    setShowPrivacyShield(false)
+  }
+
   // Show landing page first
   if (showLanding) {
-    return <RioLanding onEnter={() => setShowLanding(false)} />
+    return <RioLanding onEnter={() => {
+      setShowLanding(false)
+      setShowPrivacyShield(true)
+    }} />
+  }
+
+  // Show Privacy Shield screen after landing
+  if (showPrivacyShield) {
+    return (
+      <PrivacyShield
+        onContinue={handleSMSPermission}
+        onAccountAggregator={handleAccountAggregator}
+        onSkip={handleSkipPrivacyShield}
+      />
+    )
   }
 
   return (

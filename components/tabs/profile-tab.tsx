@@ -2,7 +2,8 @@
 
 import {
     FaTrophy, FaMedal, FaCrown, FaFire, FaStar, FaGem,
-    FaUserCircle, FaChartLine, FaAward, FaGift, FaCalendarAlt, FaUsers
+    FaUserCircle, FaChartLine, FaAward, FaGift, FaCalendarAlt, FaUsers,
+    FaShieldAlt, FaEye, FaEyeSlash, FaTrash, FaDownload, FaUnlink, FaClock
 } from "react-icons/fa"
 import {
     GiTrophy, GiDiamondTrophy, GiRibbonMedal, GiLaurels
@@ -10,6 +11,7 @@ import {
 import { RiVipCrownFill } from "react-icons/ri"
 import { HiSparkles } from "react-icons/hi"
 import { MdTrendingUp } from "react-icons/md"
+import { useState } from "react"
 
 interface ProfileTabProps {
     addToast: (message: string, type: "success" | "info" | "warning") => void
@@ -30,11 +32,20 @@ interface Badge {
 }
 
 export default function ProfileTab({ addToast }: ProfileTabProps) {
+    const [incognitoMode, setIncognitoMode] = useState(false)
+
     const leaderboard: LeaderboardEntry[] = [
         { name: "Aryan", saved: 48500, rank: 1 },
         { name: "You", saved: 45000, rank: 2, isYou: true },
         { name: "Priya", saved: 42300, rank: 3 },
         { name: "Rahul", saved: 38900, rank: 4 },
+    ]
+
+    const activityLog = [
+        { time: "Today, 2:30 PM", bank: "HDFC Bank", amount: 500, type: "spent", category: "Food" },
+        { time: "Today, 11:15 AM", bank: "Zomato", amount: 499, type: "spent", category: "Food" },
+        { time: "Yesterday, 9:00 PM", bank: "Uber", amount: 285, type: "spent", category: "Travel" },
+        { time: "Yesterday, 4:30 PM", bank: "PhonePe", amount: 500, type: "saved", category: "Auto-Save" },
     ]
 
     const badges: Badge[] = [
@@ -255,6 +266,97 @@ export default function ProfileTab({ addToast }: ProfileTabProps) {
                     <p className="text-xs text-stone-500 mt-3 text-center">
                         🔒 100% secure. Rio never stores your data.
                     </p>
+                </div>
+
+                {/* Privacy & Data Section */}
+                <div className="bg-white rounded-2xl p-4 shadow-lg border-2 border-stone-200">
+                    <div className="flex items-center gap-2 mb-3">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center">
+                            <FaShieldAlt className="text-white" size={14} />
+                        </div>
+                        <h3 className="text-sm font-black text-stone-800 uppercase tracking-wide">Privacy & Data</h3>
+                    </div>
+
+                    {/* Activity Log */}
+                    <div className="mb-4">
+                        <div className="flex items-center justify-between mb-2">
+                            <p className="text-xs font-bold text-stone-700">Activity Log</p>
+                            <FaClock className="text-stone-400" size={12} />
+                        </div>
+                        <div className="bg-stone-50 rounded-xl p-3 space-y-2 max-h-40 overflow-y-auto">
+                            {activityLog.map((log, idx) => (
+                                <div key={idx} className="flex items-start justify-between text-xs">
+                                    <div className="flex-1">
+                                        <p className="text-stone-500 font-medium">{log.time}</p>
+                                        <p className="font-bold text-stone-900">
+                                            {log.bank} - ₹{log.amount} {log.type}
+                                            <span className="text-stone-500 ml-1">({log.category})</span>
+                                        </p>
+                                    </div>
+                                    <span className={`text-xs font-bold ${log.type === 'saved' ? 'text-green-600' : 'text-orange-600'
+                                        }`}>
+                                        {log.type === 'saved' ? '✓' : '📱'}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                        <p className="text-xs text-stone-500 mt-2 italic">See exactly what Rio reads - we ignore personal texts</p>
+                    </div>
+
+                    {/* Incognito Mode */}
+                    <div className="mb-4 p-3 bg-gradient-to-r from-purple-50 to-violet-50 rounded-xl border border-purple-200">
+                        <div className="flex items-center justify-between mb-2">
+                            <div className="flex items-center gap-2">
+                                {incognitoMode ? <FaEyeSlash className="text-purple-600" size={16} /> : <FaEye className="text-purple-600" size={16} />}
+                                <p className="text-sm font-black text-purple-900">Incognito Mode</p>
+                            </div>
+                            <button
+                                onClick={() => {
+                                    setIncognitoMode(!incognitoMode)
+                                    addToast(
+                                        incognitoMode ? "Tracking resumed! Rio is back 👁️" : "Incognito ON! Rio won't read SMS 🕶️",
+                                        incognitoMode ? "success" : "warning"
+                                    )
+                                }}
+                                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${incognitoMode ? 'bg-purple-600' : 'bg-stone-300'
+                                    }`}
+                            >
+                                <span
+                                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${incognitoMode ? 'translate-x-6' : 'translate-x-1'
+                                        }`}
+                                />
+                            </button>
+                        </div>
+                        <p className="text-xs text-purple-700 font-medium">
+                            {incognitoMode
+                                ? "📵 SMS tracking paused. Rio is sleeping until you turn this off."
+                                : "👁️ Rio is actively reading bank SMS to track your spending."
+                            }
+                        </p>
+                    </div>
+
+                    {/* Data Controls */}
+                    <div className="space-y-2">
+                        <p className="text-xs font-bold text-stone-700 mb-2">Data Controls</p>
+                        <button
+                            onClick={() => addToast("Exporting your data as JSON... 📥", "info")}
+                            className="w-full py-2 px-3 bg-blue-50 text-blue-900 rounded-lg font-bold text-xs hover:bg-blue-100 active:scale-95 transition flex items-center justify-center gap-2 border border-blue-200"
+                        >
+                            <FaDownload size={12} /> Export My Data (JSON)
+                        </button>
+                        <button
+                            onClick={() => addToast("SMS access disconnected 🔌", "warning")}
+                            className="w-full py-2 px-3 bg-orange-50 text-orange-900 rounded-lg font-bold text-xs hover:bg-orange-100 active:scale-95 transition flex items-center justify-center gap-2 border border-orange-200"
+                        >
+                            <FaUnlink size={12} /> Disconnect SMS Access
+                        </button>
+                        <button
+                            onClick={() => addToast("All data will be permanently deleted ⚠️", "warning")}
+                            className="w-full py-2 px-3 bg-red-50 text-red-900 rounded-lg font-bold text-xs hover:bg-red-100 active:scale-95 transition flex items-center justify-center gap-2 border border-red-200"
+                        >
+                            <FaTrash size={12} /> Delete All Data
+                        </button>
+                    </div>
                 </div>
 
                 {/* Refer & Earn Section */}
